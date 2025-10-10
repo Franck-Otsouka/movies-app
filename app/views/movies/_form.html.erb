@@ -1,0 +1,27 @@
+<!-- app/views/movies/_form.html.erb -->
+
+<%= simple_form_for(@movie, html: {
+  data: {
+    insert_in_list_target: "form",
+    action: "submit->insert-in-list#send"
+  }
+}) do |f| %>
+
+  <% if movie.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(movie.errors.count, "error") %> prohibited this movie from being saved:</h2>
+      <ul>
+        <% movie.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%= f.input :poster, as: :file %>
+  <%= f.input :title %>
+  <%= f.input :release_year %>
+  <%= f.input :director %>
+  <%= f.input :genre %>
+
+  <%= f.button :submit %>
+<% end %>

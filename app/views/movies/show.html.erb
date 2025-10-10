@@ -1,0 +1,28 @@
+<!-- app/views/movies/show.html.erb -->
+
+<h1><%= @movie.title %></h1>
+
+<p>
+  <strong>Release year:</strong>
+  <%= @movie.release_year %>
+</p>
+
+<p>
+  <strong>Director:</strong>
+  <%= @movie.director %>
+</p>
+
+<p>
+  <strong>Genre:</strong>
+  <%= @movie.genre %>
+</p>
+
+<div>
+  <% if policy(@movie).edit? %>
+    <% if current_user&.has_role?(:admin) %>
+    <%= link_to "Edit this movie", edit_movie_path(@movie), class: "btn btn-sm btn-outline-warning me-1" %> |
+    <%end%>
+  <%end%>
+  <%= link_to "Back to movies", movies_path, class: "btn btn-sm btn-outline-secondary me-1" %>
+  <%= button_to "Destroy this movie", @movie, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
+</div>

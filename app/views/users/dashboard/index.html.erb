@@ -1,0 +1,7 @@
+<h1>User Dashboard</h1>
+<p>Welcome, <%= current_user.email %>!</p>
+
+<h2>Your Movies</h2>
+<h1>My Dashboard</h1>
+<%= render "movies/list", movies: @movies %>
+
